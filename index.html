@@ -6,8 +6,8 @@
 <style>
   body { font-family: system-ui, sans-serif; max-width: 480px; margin: 2rem auto; padding: 0 1rem; }
   input, button { font-size: 1.1rem; padding: .6rem .9rem; }
-  #fitxes { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.2rem 0; }
-  .fitxa { border: 1px solid #888; border-radius: 6px; padding: .6rem .85rem; font-weight: 700; font-size: 1.4rem; }
+  #fitxes { display: flex; flex-wrap: nowrap; gap: .25rem; margin: 1.2rem 0; overflow-x: auto; }
+  .fitxa { flex: 1 1 0; min-width: 0; text-align: center; border: 1px solid #888; border-radius: 6px; padding: .5rem 0; font-weight: 700; font-size: clamp(.9rem, 3.2vw, 1.4rem); }
 </style>
 <input id="entrada" value="erormcvaletl" aria-label="Lletres">
 <button id="btn" type="button">Barreja</button>
