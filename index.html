@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ca">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barreja de lletres</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 480px; margin: 2rem auto; padding: 0 1rem; }
+  input, button { font-size: 1.1rem; padding: .6rem .9rem; }
+  #fitxes { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.2rem 0; }
+  .fitxa { border: 1px solid #888; border-radius: 6px; padding: .6rem .85rem; font-weight: 700; font-size: 1.4rem; }
+</style>
+<input id="entrada" value="erormcvaletl" aria-label="Lletres">
+<button id="btn" type="button">Barreja</button>
+<div id="fitxes"></div>
+<script>
+  const entrada = document.getElementById('entrada');
+  const fitxes = document.getElementById('fitxes');
+  function pinta(chars) {
+    fitxes.innerHTML = '';
+    for (const c of chars) {
+      const el = document.createElement('span');
+      el.className = 'fitxa';
+      el.textContent = c;
+      fitxes.appendChild(el);
+    }
+  }
+  function barreja() {
+    const a = [...entrada.value];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    pinta(a);
+  }
+  document.getElementById('btn').addEventListener('click', barreja);
+  pinta([...entrada.value]);
+</script>
