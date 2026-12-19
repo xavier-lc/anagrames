@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Letter shuffle</title>
+</head>
+<body>
+  <main>
+    <h1>Letter shuffle</h1>
+    <p>Enter some letters and shuffle them into a new order.</p>
+    <form id="shuffle-form">
+      <label for="letters">Letters</label>
+      <input id="letters" name="letters" type="text" autocomplete="off">
+      <button type="submit">Shuffle</button>
+    </form>
+    <p>Result: <output id="result" aria-live="polite"></output></p>
+  </main>
+  <script>
+    const form = document.getElementById('shuffle-form');
+    const letters = document.getElementById('letters');
+    const result = document.getElementById('result');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const shuffled = Array.from(letters.value);
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      result.textContent = shuffled.join('');
+    });
+  </script>
+</body>
+</html>
